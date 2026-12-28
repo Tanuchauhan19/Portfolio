@@ -32,7 +32,7 @@ export const skills = {
 export const projects = [
   { title: 'Weather App', 
     text: `Developed a **real-time** weather application using **Fetch API, async/await, and geocoding APIs**, featuring **debounced autocomplete search**, dynamic weather-based themes, and **graceful error handling** for a seamless user experience.`,
-     tech: [' HTML, CSS, JavaScript, REST APIs'], image: '/weather.jpg', demo: 'demo', code: 'https://github.com/Tanuchauhan19/Weather-App' },
+     tech: [' HTML, CSS, JavaScript, REST APIs'], image: '/weather.jpg', demo: 'https://weather-app-beta-jet-30.vercel.app/', code: 'https://github.com/Tanuchauhan19/Weather-App' },
   { title: 'Portfolio Website', text: `Designed and developed a **responsive personal portfolio website**  featuring interactive UI elements,dedicated sections to showcase skills, projects, education, and contact details.`, tech: ['React', 'Tailwind CSS', 'JavaScript'], image: '/portfolio.png', demo: 'demo', code: 'code' },
   { title: 'College Event Page', text: '[What it does, in 1–2 lines]', tech: ['[Tech used]'], image: '/certificate 1.jpg', demo: 'demo', code: '' },
 ]
