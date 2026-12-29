@@ -42,21 +42,14 @@ export default function Contact() {
   }
 
   return (
-    <Section id="contact" title="Contact me">
-      <div className="grid gap-8 md:grid-cols-2">
-        {/* <ul className="space-y-3 break-all">
-          <li>Email: <a className="underline" href={`mailto:${me.email}`}>{me.email}</a></li>
-          <li>Phone: {me.phone}</li>
-          <li>LinkedIn: <a className="underline" href={me.linkedin}>{me.linkedin}</a></li>
-          <li>GitHub: <a className="underline" href={me.github}>{me.github}</a></li>
-          <li>Location: {me.location}</li>
-        </ul> */}
-        <form onSubmit={send} noValidate className="space-y-3">
+    <Section id="contact" title="Contact me" note="I’d love to hear from you—reach out for any opportunities or questions!">
+      <div className="mx-auto max-w-sm">
+          <form onSubmit={send} noValidate className="space-y-4 rounded-2xl border-t-4 border-lime-600 bg-olive-900 p-6 text-sm text-slate-200 shadow-lg shadow-lime-900/30">
           {field('name', 'Full Name')}
           {field('email', 'Email Address')}
           {field('subject', 'Subject')}
           {field('message', 'Message')}
-          <button className="btn" disabled={sending}>{sending ? 'Sending…' : 'Send Message'}</button>
+          <button className="btn w-full py-3" disabled={sending}>{sending ? 'Sending…' : 'Send Message'}</button>
           <p role="status">{status}</p>
         </form>
       </div>

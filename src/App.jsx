@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
-import { About, Skills, Projects, Education,  Certificates } from './components/Sections.jsx'
+import { About, Skills, Projects, Education, Certificates } from './components/Sections.jsx'
 import Contact from './components/Contact.jsx'
 
 export default function App() {
@@ -16,7 +16,7 @@ export default function App() {
     document.querySelectorAll('.reveal').forEach((el) => seen.observe(el))
 
     const onScroll = () => setShowTop(window.scrollY > 500)
-    window.addEventListener('scroll', onScroll)
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => { seen.disconnect(); window.removeEventListener('scroll', onScroll) }
   }, [])
 

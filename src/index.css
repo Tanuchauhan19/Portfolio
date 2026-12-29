@@ -13,9 +13,12 @@ section { scroll-margin-top: 7rem; }
 
 @layer components {
   .card { @apply rounded-lg border border-slate-200 bg-white p-4 text-sm transition hover:shadow-md dark:border-olive-800 dark:bg-olive-900; }
-.btn { @apply inline-block cursor-pointer rounded-full bg-linear-to-r from-lime-600 to-teal-600 px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60; }
+.btn { @apply inline-block cursor-pointer rounded-2xl bg-linear-to-r from-lime-600 to-teal-600 px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60; }
 .btn-line { @apply inline-block rounded-full border border-slate-300 px-5 py-2 text-sm font-semibold transition hover:border-lime-500 dark:border-olive-700; }
-.field { @apply w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 dark:border-olive-700; }
+.skill { @apply flex items-center gap-2 rounded-full border border-transparent bg-lime-50 px-3 py-1.5 transition duration-200 dark:bg-olive-800; }
+.skill:hover { border-color: var(--brand, #84cc16); box-shadow: 0 0 10px color-mix(in srgb, var(--brand, #84cc16) 45%, transparent); transform: translateY(-2px); }
+/* .field { @apply w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 dark:border-olive-700; } */
+.field { @apply mt-1 w-full rounded-lg border border-olive-700 bg-olive-400 px-3 py-2 text-slate-100 transition outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-500/70; }
 }
 .reveal { opacity: 0; transform: translateY(20px); transition: all .6s; }
 .reveal.show { opacity: 1; transform: none; }
@@ -23,9 +26,9 @@ section { scroll-margin-top: 7rem; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
-@media (max-width: 767px) {
+/* @media (max-width: 767px) {
   #root { padding-left: 7rem; }
-}
+} */
 
 main .card {
   width: 100%;
@@ -41,6 +44,10 @@ section > ol {
   gap: 1rem;
 }
 
+section#skills > .grid {
+  grid-template-columns: repeat(auto-fit, min(20rem, 100%));
+}
+
 #about .card {
   text-align: center;
   
@@ -54,12 +61,14 @@ main .card:hover,
 #education article:hover {
   transform: translateY(-8px);
   box-shadow: 0 9px 21px rgb(190, 242, 100, 0.77);
+  
 }
 
 html:not(.dark) main .card,
 html:not(.dark) #education article {
   background-color: #1D1D16;
   color: rgba(142, 175, 85, 0.465);
+  
  
 }
 

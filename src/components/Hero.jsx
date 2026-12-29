@@ -29,7 +29,7 @@ export default function Hero() {
   return (
     <section id="home" className="flex flex-col-reverse items-center gap-10 py-12 md:flex-row md:py-20">
       <div className="flex-1 space-y-5 text-center md:text-left">
-        <h2 className="text-3xl font-extrabold md:text-4xl">Hi,am</h2>
+        <h2 className="text-3xl font-extrabold md:text-4xl">Hi, I am</h2>
         <h1 className="text-4xl font-extrabold md:text-5xl">{me.name}</h1>
         <Typing />
         <p className="font-semibold">{me.title}</p>
@@ -45,11 +45,18 @@ export default function Hero() {
           ))}
         </div>
       </div>
-      <div className="size-36 shrink-0 overflow-hidden rounded-full bg-linear-to-br from-lime-300 to-emerald-400 p-1.5 md:size-52">
+      {/* <div className="size-36 shrink-0 overflow-hidden rounded-full bg-linear-to-br from-lime-300 to-emerald-400 p-1.5 md:size-52">
         {me.photo
           ? <img src={me.photo} alt={me.name} className="size-full rounded-full object-cover" />
           : <div className="grid size-full place-items-center rounded-full bg-white text-slate-500 dark:bg-slate-900">Your photo</div>}
-      </div>
+      </div> */}
+      <div className="group relative size-36 shrink-0 rounded-full p-1 transition duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_12px_40px_-8px_rgba(132,204,22,0.55)] md:size-64">
+  <span className="absolute inset-0 rounded-full bg-lime-600/30"></span>
+  <span className="absolute inset-0 rounded-full bg-conic from-transparent from-55% via-lime-400 via-85% to-emerald-300 opacity-0 transition-opacity duration-500 [animation-duration:3s] group-hover:opacity-100 motion-safe:group-hover:animate-spin"></span>
+  <div className="relative size-full overflow-hidden rounded-full border-4 border-lime-100 dark:border-olive-950">
+    <img src={me.photo} alt={me.name} className="size-full object-cover transition duration-700 ease-out motion-safe:group-hover:scale-105" />
+  </div>
+</div>
     </section>
   )
 }
